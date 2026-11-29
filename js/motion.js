@@ -15,15 +15,6 @@
     });
   };
 
-  // page curtain: lifts on arrival if a previous version of the page set it (links no longer wait for it)
-  if (root.classList.contains('arriving')) {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      root.classList.add('arrived'); root.classList.remove('arriving');
-      setTimeout(() => root.classList.remove('arrived'), 1000);
-    }));
-  }
-  addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving', 'arriving', 'arrived'); });
-
   // phone menu: stagger the links
   document.querySelectorAll('#links > a').forEach((a, i) => a.style.setProperty('--n', i));
 
